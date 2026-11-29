@@ -4,42 +4,46 @@
        <i class="fa-solid fa-compass fa-buzz"></i>
        <b style="font-size: 1rem;">WanderLust</b>
     </a>
+
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
         <a class="nav-link" aria-current="page" href="/listings">Home</a>
         <a class="nav-link" href="/listings">All Listings</a>
         <a class="nav-link" href="/listings/new">Add new Listing</a>
       </div>
-      <!-- <div class="navbar-nav" style="margin-left: 340px">
-        <a class="nav-link" aria-current="page" href="/signup">SignUp</a>
-        <a class="nav-link" href="/login">LogIn</a> -->
-    <% if(!currUser){ %>
-      <form action="/signup">
-        <button type="submit"
-        class="btn btn-danger rounded-pill fw-sm" style="margin-left: 450px;">
-        Sign up
-        </button>
-      </form>
-      <form action="/login">
-        <button type="submit"
-        class="btn btn-outline-primary rounded-pill fw-sm" style="margin-left: 10px;">
-        Log in
-        </button>
-      </form>
-    <% } %>
 
-    <% if(currUser){ %>
-        <form action="/logout">
-          <button type="submit"
-          class="btn btn-dark rounded-pill fw-sm ms-auto" style="margin-left: 450px;">
-          Log out
+          <!-- Signup & Login -->
+    <% if(!currUser){ %>
+      <div class="navbar-nav ms-auto d-flex flex-row align-items-center gap-2 mt-2 mt-lg-0">
+        <form action="/signup">
+          <button type="submit" class="btn rounded-pill px-4 fw-semibold signup-btn">
+            Sign up
           </button>
         </form>
-      <% } %>
+
+        <form action="/login">
+          <button type="submit" class="btn rounded-pill px-4 fw-semibold login-btn">
+            Log in
+          </button>
+        </form>
       </div>
+    <% } %>
+
+    <!-- Logout -->
+    <% if(currUser){ %>
+      <div class="navbar-nav ms-auto mt-2 mt-lg-0">
+        <form action="/logout">
+          <button type="submit" class="btn rounded-pill px-3 fw-semibold logout-btn">
+            <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Log out
+          </button>
+        </form>
+      </div>
+    <% } %>
+
     </div>
   </div>
 </nav>
