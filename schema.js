@@ -25,7 +25,7 @@ module.exports.listingSchema = joi.object({
 
 
 // serverSide validaton for Reviews
-module.exports.reviewSchema = joi.object({
+module.exports.ReviewSchema = joi.object({
         rating: joi.number().required().max(5).min(1),
         comment: joi.string().required(),
 })

@@ -39,7 +39,7 @@ router.post("/login",
      failureFlash : true
     }),
     async (req, res) => { 
-    req.flash("success", "Welcome! back on WanderLust.");
+    req.flash("success", `Welcome Back ${req.user.username}😉 !!!`);
     let redirectUrl = res.locals.redirectUrl || "/listings";
     res.redirect(redirectUrl);
 })

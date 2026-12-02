@@ -11,6 +11,8 @@
 const Review = require("./models/reviews.js");
 const mongoose = require("mongoose");
 const Listing = require("./models/listing.js");
+const User = require("./models/user.js");
+
 
 main()
   .then(() => {
@@ -31,14 +33,20 @@ async function main() {
     });
 };
 
-// showCollections();
+showCollections();
 }
 
 const findListing = async() => {
-  let res = await Review.find({});
+  let res = await Listing.find({});
   console.log(res);
 }
 findListing();
+
+const findusers = async() => {
+  let res = await User.find({});
+  console.log(res);
+}
+// findusers();
 
 const find = async() => {
     let res = await Review.find({_id : "6aba158e7b641c5868918c86"});

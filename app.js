@@ -92,7 +92,7 @@ app.get("/demouser", async (req, res) => {
   let registedUser = await User.register(fakeUser, "Howareyoumerijaan");
   res.send(registedUser);
 })
-// app.use is a method
+
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", UserRouter);
