@@ -111,33 +111,45 @@
               class="needs-validation"
             >
 
-              <!-- Rating -->
+           
+<!-- Star Rating -->
 
-              <div class="mb-3">
+<div class="mb-4">
 
-                <label class="form-label mb-2" for="rating">
-                  Rating
-                </label>
+  <h5><label class="form-label fw-medium mb-2">
+    Rating
+  </label></h5>
 
-                <input
-                  class="form-range"
-                  type="range"
-                  id="rating"
-                  name="rating"
-                  min="1"
-                  max="5"
-                >
+  <div class="star-rating">
 
-              </div>
+    <input type="radio" id="star5" name="rating" value="5" required>
+    <label for="star5">★</label>
+
+    <input type="radio" id="star4" name="rating" value="4">
+    <label for="star4">★</label>
+
+    <input type="radio" id="star3" name="rating" value="3">
+    <label for="star3">★</label>
+
+    <input type="radio" id="star2" name="rating" value="2">
+    <label for="star2">★</label>
+
+    <input type="radio" id="star1" name="rating" value="1">
+    <label for="star1">★</label>
+
+  </div>
+
+</div>
+
 
 
               <!-- Comment -->
 
               <div class="mb-3">
 
-                <label class="form-label mb-2" for="comment">
+                <h5><label class="form-label mb-2" for="comment">
                   Comments
-                </label>
+                </label></h5>
 
                 <textarea
                   style="border-radius: 20px;"
@@ -203,9 +215,9 @@
                 <div class="card review-card border rounded-4 shadow-sm">
 
                   <!-- Rating and Verification -->
-                  <h4 class="mb-2">
+                  <h5 class="mb-2">
                     <%= review.author.username %>
-                  </h4>
+                  </h5>
                   <div class="review-rating">
 
                     <span>⭐</span>
@@ -223,7 +235,7 @@
 
                   <!-- Review Comment -->
 
-                  <p class="review-comment">
+                  <p class="review-comment mb-1">
                     <%= review.comment %>
                   </p>
 

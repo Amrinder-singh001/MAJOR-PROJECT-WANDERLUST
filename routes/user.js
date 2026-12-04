@@ -4,53 +4,36 @@ const User = require("../models/user.js");
 const passport = require("passport");
 const {saveRedirectUrl} = require("../middleware.js");
 
-router.get("/signup", (req, res) => {
-    res.render("users/signup.ejs");
-})
+const userController = require("../controller/user.js");
 
-router.post("/signup", async (req, res) => {
-    try {
-        let {username , email, password} = req.body;
-        const newUser = new User({email, username});
-        let registeredUser = await User.register(newUser, password);
-        console.log(registeredUser);
-        // req.login(registeredUser, (err) => {
-        //     if(err){
-        //         return next(err);
-        //     }
-        //     req.flash("success", "Welcome to Wanderlust!")
-        //     res.redirect("/listings");
-        // })
-    } catch (error) {
-        req.flash("error", error.message);
-        res.redirect("/signup");
-    }
-})
 
-router.get("/login", (req, res) => {
-    res.render("users/login.ejs");
-})
 
-router.post("/login",
+router.route("/signup")
+.get( // simply route for signup page..
+    userController.showSignup
+)
+.post( // route for actually signup using databse..
+     userController.signUp
+);
+
+
+router.route("/login")
+.get( //simply route for login page..
+    userController.showLogin
+)
+.post( //route for actually LogIn (logic) using databse..
     saveRedirectUrl,
     passport.authenticate("local", 
     {
      failureRedirect : "/login",
      failureFlash : true
     }),
-    async (req, res) => { 
-    req.flash("success", `Welcome Back ${req.user.username}😉 !!!`);
-    let redirectUrl = res.locals.redirectUrl || "/listings";
-    res.redirect(redirectUrl);
-})
+    userController.login
+)
 
-router.get("/logout", (req, res, next) => {
-    req.logout((err) => {
-        if(err){
-           next(err);
-        }
-        req.flash("success", "You logged out!")
-        res.redirect("/listings");
-    })
-})
+
+
+// route for actually Logout (logic)
+router.get("/logout", userController.logout)
+
 module.exports = router;
