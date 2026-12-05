@@ -8,12 +8,15 @@ let Listing = require("../models/listing.js");
 const mongoose = require("mongoose");
 const flash = require("connect-flash");
 const { isLoggedIn, isOwner, listingValidate } = require("../middleware.js");
-
 const listingController = require("../controller/listing.js");
+const multer = require("multer");
+const { storage } = require("../cloudConfig.js");
+const upload = multer({ storage });
+
+
+
+
 //Jo bi fn async hei usko hm wrapAsync mei convert krenge.
-
-
-
 // router.route ek method hai jo multiple routes ko ek hi path ke liye handle krta hai.
 // mtlb ki agar hm chahte hai ki /listing ke liye get request aur post request dono handle ho to hm router.route("/listing") ka use krenge.
 
@@ -26,8 +29,8 @@ router.route("/")
 .post(  
     listingValidate,
     isLoggedIn,
+    upload.single("image"),
     wrapAsync(listingController.addnewList))
-
 
 //route for showing new list form
 router.get("/new",

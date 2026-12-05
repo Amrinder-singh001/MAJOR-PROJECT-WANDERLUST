@@ -484,3 +484,17 @@ footer {
     box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
   }
   
+  /* .review-rating {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 19px;
+  }
+  
+  .filled-star {
+    color: #f5a623;
+  }
+  
+  .empty-star {
+    color: #cfcfcf;
+  } */

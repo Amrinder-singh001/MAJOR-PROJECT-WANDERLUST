@@ -32,6 +32,10 @@ module.exports.rendernewForm = (req, res) => {
 // 4 route for accepting the post request before adding new list.
 module.exports.addnewList = async (req, res, next) => {
     let {title ,description, image, price, location, country} = req.body;
+
+    let url = req.file.path;
+    let filename = req.file.filename;
+
      let addingNewList = new Listing({
         title : title,
         description : description,
@@ -41,7 +45,8 @@ module.exports.addnewList = async (req, res, next) => {
         country : country
      })
      addingNewList.owner = req.user._id;
-     let newChat = await addingNewList.save()
+     addingNewList.image = {url, filename};
+     await addingNewList.save()
      req.flash("success", "New Listing Added!");
      res.redirect("/listings");
 }

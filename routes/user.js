@@ -20,6 +20,7 @@ router.route("/signup")
 router.route("/login")
 .get( //simply route for login page..
     userController.showLogin
+    
 )
 .post( //route for actually LogIn (logic) using databse..
     saveRedirectUrl,

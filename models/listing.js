@@ -15,12 +15,12 @@ const listingSchema = new mongoose.Schema({
         runValidators : true,
      },
      image: {
-        type : String,
-        default : "https://a0.muscache.com/im/pictures/hosting/Hosting-1689725012866849102/original/540d911e-e58c-4cda-a54e-2ff45170af7d.png?im_w=720",
-        set : (v) =>
-             v === " " ? "https://a0.muscache.com/im/pictures/hosting/Hosting-1689725012866849102/original/540d911e-e58c-4cda-a54e-2ff45170af7d.png?im_w=720"
-             : v,
-        runValidators : true,
+        url : {
+         type : String,
+        },
+        filename : {
+          type : String,
+        }
      },
      price: { 
         type : Number,

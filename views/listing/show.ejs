@@ -2,76 +2,54 @@
 <% layout("/layouts/boilerplate") %>
 
 <div class="container mt-5">
-
-  <!-- ================= Listing Header ================= -->
-
+  <!-- Listing Header -->
   <div class="row justify-content-center">
     <div class="col-lg-8">
-
-      <h2 class="mb-4 fw-bold text-dark">
-        <%= listId.title %>
-      </h2>
-
+      <h2 class="mb-4 fw-bold text-dark"><%= listId.title %></h2>
     </div>
   </div>
 
-
-  <!-- ================= Listing Details ================= -->
-
+  <!-- Listing Details -->
   <div class="row justify-content-center">
     <div class="col-lg-8">
-
       <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
 
-        <!-- Listing Image -->
-
+         <!-- image -->
         <img
-          src="<%= listId.image %>"
+          src="<%= listId.image.url %>"
           class="card-img-top show-img object-fit-cover"
           style="height: 400px;"
           alt="Listing Image"
         >
 
         <div class="card-body p-4">
-
           <!-- Price and Location -->
-
           <div class="d-flex justify-content-between align-items-center mb-3">
-
             <h4 class="text-primary fw-semibold mb-0">
               &#x20B9;<%= listId.price.toLocaleString("en-in") %>
               <span class="text-muted fs-6">/ night</span>
             </h4>
-
             <span class="badge bg-light text-dark border px-3 py-2 fs-6">
               <%= listId.location %>, <%= listId.country %>
             </span>
-
           </div>
 
           <hr class="text-muted my-3">
 
-
-          <!-- ================= Description ================= -->
-          <h5 class="fw-bold mb-2">
-             Listing owner
-          </h5>
-          <p class="card-text text-secondary lh-lg mb-4">
-            <%= listId.owner.username %> %>
+          <!-- Listing Owner -->
+          <h5 class="fw-bold mb-2">Listing Owner</h5>
+          <p class="card-text text-secondary mb-3">
+            <%= listId.owner.username %>
           </p>
-           <br>
-          <h5 class="fw-bold mb-2">
-            About this place
-          </h5>
 
+          <!-- Description -->
+          <h5 class="fw-bold mb-2">About this place</h5>
           <p class="card-text text-secondary lh-lg mb-4">
             <%= listId.description %>
           </p>
 
-
-          <!-- ================= Action Buttons ================= -->
+          <!-- Action Buttons -->
           <div class="d-flex gap-3 align-items-center mt-4">
-
             <a
               href="/listings/<%= listId._id %>/edit"
               class="btn btn-dark px-4 py-2 rounded-pill fw-medium"
@@ -91,206 +69,140 @@
                 Delete list
               </button>
             </form>
-
           </div>
 
-          <!-- ================= Leave a Review ================= -->
-         <% if(currUser) { %>
-          <div class="mt-4">
+          <!-- Leave a Review -->
+          <% if (currUser) { %>
+            <div class="mt-4">
+              <hr class="text-muted my-3">
+              <h4 class="mb-4">Leave a review</h4>
 
-            <hr class="text-muted my-3">
+              <form
+                action="/listings/<%= listId._id %>/reviews"
+                method="POST"
+                novalidate
+                class="needs-validation"
+              >
+                <!-- Star Rating -->
+                <div class="mb-4">
+                  <h5>
+                    <label class="form-label fw-medium mb-2">Rating</label>
+                  </h5>
 
-            <h4 class="mb-4">
-              Leave a review
-            </h4>
+                  <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" required>
+                    <label for="star5">★</label>
 
-            <form
-              action="/listings/<%= listId._id %>/reviews"
-              method="POST"
-              novalidate
-              class="needs-validation"
-            >
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4">★</label>
 
-           
-<!-- Star Rating -->
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3">★</label>
 
-<div class="mb-4">
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2">★</label>
 
-  <h5><label class="form-label fw-medium mb-2">
-    Rating
-  </label></h5>
-
-  <div class="star-rating">
-
-    <input type="radio" id="star5" name="rating" value="5" required>
-    <label for="star5">★</label>
-
-    <input type="radio" id="star4" name="rating" value="4">
-    <label for="star4">★</label>
-
-    <input type="radio" id="star3" name="rating" value="3">
-    <label for="star3">★</label>
-
-    <input type="radio" id="star2" name="rating" value="2">
-    <label for="star2">★</label>
-
-    <input type="radio" id="star1" name="rating" value="1">
-    <label for="star1">★</label>
-
-  </div>
-
-</div>
-
-
-
-              <!-- Comment -->
-
-              <div class="mb-3">
-
-                <h5><label class="form-label mb-2" for="comment">
-                  Comments
-                </label></h5>
-
-                <textarea
-                  style="border-radius: 20px;"
-                  class="form-control"
-                  id="comment"
-                  name="comment"
-                  rows="5"
-                  cols="30"
-                  required
-                ></textarea>
-
-                <div class="invalid-feedback">
-                  Tell something about your experience.
+                    <input type="radio" id="star1" name="rating" value="1">
+                    <label for="star1">★</label>
+                  </div>
                 </div>
 
-              </div>
+                <!-- Comment -->
+                <div class="mb-3">
+                  <h5>
+                    <label class="form-label mb-2" for="comment">Comments</label>
+                  </h5>
 
+                  <textarea
+                    style="border-radius: 20px;"
+                    class="form-control"
+                    id="comment"
+                    name="comment"
+                    rows="5"
+                    required
+                  ></textarea>
 
-              <!-- Submit Button -->
+                  <div class="invalid-feedback">
+                    Tell something about your experience.
+                  </div>
+                </div>
 
-              <button
-                type="submit"
-                class="btn btn-outline-primary px-4 py-2 rounded-pill fw-medium"
-              >
-                Submit
-              </button>
+                <!-- Submit -->
+                <button
+                  type="submit"
+                  class="btn btn-outline-primary px-4 py-2 rounded-pill fw-medium"
+                >
+                  Submit
+                </button>
+              </form>
+            </div>
+          <% } %>
 
-            </form>
-
-          </div>
-
-         <% } %>
-          <!-- ================= Guest Reviews ================= -->
-
+          <!-- Guest Reviews -->
           <hr class="my-4">
 
-          <h4 class="mb-2">
-            Guest Reviews
-          </h4>
-
-          <p class="text-muted mb-4">
+          <h4 class="mb-2">Guest Reviews</h4>
+          <p class="text-muted mb-3">
             <%= listId.reviews.length %> Reviews
           </p>
 
-
           <% if (listId.reviews.length === 0) { %>
-
             <p class="text-muted">
               No reviews yet. Be the first to leave a review.
             </p>
-
           <% } else { %>
 
-
-            <!-- Reviews Grid -->
-
             <div class="review-grid">
-
               <% listId.reviews.forEach(review => { %>
-
-                <!-- Individual Review Card -->
-
                 <div class="card review-card border rounded-4 shadow-sm">
 
-                  <!-- Rating and Verification -->
-                  <h5 class="mb-2">
+                  <!-- Author -->
+                  <h6 class="review-author mb-1">
                     <%= review.author.username %>
-                  </h5>
-                  <div class="review-rating">
+                  </h6>
 
-                    <span>⭐</span>
+                  <!-- Verified -->
+                  <span class="verified-text mb-2">
+                    ✓ Verified Review
+                  </span>
 
-                    <strong>
-                      <%= review.rating %>/5
-                    </strong>
-
-                    <span class="text-success verified-text">
-                      Verified Review
-                    </span>
-
+                 <!-- Actual Star Rating -->
+                  <div class="review-rating mb-2">
+                    <% for (let i = 1; i <= 5; i++) { %>
+                      <span class="<%= i <= review.rating ? 'filled-star' : 'empty-star' %>">
+                        <%= i <= review.rating ? '★' : '☆' %>
+                      </span>
+                    <% } %>
                   </div>
-
-
-                  <!-- Review Comment -->
-
-                  <p class="review-comment mb-1">
+                  
+                  <!-- Comment -->
+                  <p class="review-comment mb-2">
                     <%= review.comment %>
                   </p>
 
-
-                  <!-- Review Footer -->
-
-                  <div class="review-footer">
-
-                    <!-- Delete Review -->
-
+                  <!-- Delete: Only Review Author -->
+                  <% if (currUser && review.author._id.equals(currUser._id)) { %>
                     <form
                       action="/listings/<%= listId._id %>/reviews/<%= review._id %>?_method=DELETE"
                       method="POST"
-                      class="mb-3"
+                      class="mb-0"
                     >
-
                       <button
                         type="submit"
-                        class="btn btn-outline-dark rounded-pill fw-medium"
+                        class="btn btn-outline-dark btn-sm rounded-pill px-3"
                       >
                         Delete
                       </button>
-
                     </form>
-
-
-                    <hr>
-
-                    <!-- Review Date -->
-
-                    <small class="text-muted">
-
-                      Reviewed on
-
-                      <%= review.created_at
-                        ? new Date(review.created_at).toLocaleDateString('en-IN')
-                        : 'Date unavailable'
-                      %>
-
-                    </small>
-
-                  </div>
+                  <% } %>
 
                 </div>
-
               <% }) %>
-
             </div>
 
           <% } %>
-
         </div>
       </div>
-
     </div>
   </div>
-
 </div>
